@@ -44,7 +44,7 @@ class serendipity_event_freetag extends serendipity_event
             'smarty'      => '4.1',
             'php'         => '8.2'
         ));
-        $propbag->add('version',       '6.6.8');
+        $propbag->add('version',       '6.7.0');
         $propbag->add('event_hooks',    array(
             'frontend_fetchentries'                             => true,
             'frontend_fetchentry'                               => true,
@@ -62,6 +62,8 @@ class serendipity_event_freetag extends serendipity_event
             'backend_sidebar_entries'                           => true,
             'backend_sidebar_entries_event_display_managetags'  => true,
             'backend_delete_entry'                              => true,
+            'backend_header'                                    => true,
+            'backend_footer'                                    => true,
             'external_plugin'                                   => true,
             'xmlrpc_updertEntry'                                => true,
             'xmlrpc_fetchEntry'                                 => true,
@@ -1394,6 +1396,8 @@ function trim(str) {
 
 ?>
 
+const tags = [' . implode(',', $wicktags) . '];
+
 function enableAutocomplete() {
     if (typeof(tags) != 'undefined') {
         function split(val) {
@@ -1444,6 +1448,34 @@ document.addEventListener("DOMContentLoaded", function() {
 ?>
 /* serendipity_event_freetag end */
 <?php
+                    }
+                    break;
+
+                case 'backend_header':
+                    if (serendipity_db_bool($this->get_config('admin_ftayt', 'false'))) {
+                        echo '    <link rel="stylesheet" type="text/css" href="' . $serendipity['baseURL'] . 'plugins/serendipity_event_freetag/jquery.autocomplete.min.css">' . "\n";
+                    }
+                    break;
+
+                case 'backend_footer':
+                    $tagsArray = (array)$this->getAllTags();
+
+                    $wicktags = array();
+                    foreach ($tagsArray AS $k => $v) {
+                        $wicktags[] = '\'' . addslashes((string)$k) . '\''; // cast integer tags to string
+                    }
+
+                    if (serendipity_db_bool($this->get_config('admin_ftayt', 'false'))) {
+                        echo '    <script src="' . $serendipity['baseURL'] . 'plugins/serendipity_event_freetag/jquery.autocomplete.min.js"></script>' . "\n";
+                        echo '    <script>
+        $(function() {
+            const tags = [' . implode(',', $wicktags) . '];
+
+            if (typeof tags !== "undefined" && $.fn.autocomplete) {
+                $("#serendipity_tags").autocomplete(tags);
+            }
+        });
+    </script>' . "\n";
                     }
                     break;
 
@@ -3256,11 +3288,6 @@ document.addEventListener("DOMContentLoaded", function() {
             foreach ($tagsArray AS $k => $v) {
                 $wicktags[] = '\'' . addslashes((string)$k) . '\''; // cast integer tags to string
             }
-            echo '            <link rel="stylesheet" type="text/css" href="' . $serendipity['baseURL'] . 'plugins/serendipity_event_freetag/jquery.autocomplete.min.css">
-            <script src="' . $serendipity['baseURL'] . 'plugins/serendipity_event_freetag/jquery.autocomplete.min.js"></script>
-            <script>
-                const tags = [' . implode(',', $wicktags) . '];
-            </script>'."\n";
         }
 
         $dir_reverse = (LANG_DIRECTION == 'rtl') ? 'ltr' : 'rtl';
@@ -3413,6 +3440,7 @@ document.addEventListener("DOMContentLoaded", function() {
      data-tags="<?php echo htmlspecialchars(json_encode($thisTags), ENT_QUOTES, 'UTF-8'); ?>">
 </div>
 
+<?php if (($serendipity['GET']['popupContent'] ?? null) !== 'true') { ?>
 <script>
 // Wrap everything in a block scope to prevent any global variable collisions
 {
@@ -3573,6 +3601,7 @@ document.addEventListener("DOMContentLoaded", function() {
 }
 </script>
 <?php
+    }
             // Entries array text corpus
             $corpus = array_map(fn($a) => $a['body'], array($article)); // YES, must be a multidimensional array
             // The corpus context language
@@ -3662,7 +3691,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 <div class="form_check">
                     <input id="properties_freetag_kill" name="serendipity[properties][freetag_kill]" type="checkbox" value="true">
                     <label for="properties_freetag_kill"><?php echo PLUGIN_EVENT_FREETAG_KILL; ?></label>
-                    <button class="toggle_info button_link" type="button" data-href="#freetag_delete_info"><span class="icon-info-circled" aria-hidden="true"></span><span class="visuallyhidden"> <?php echo MORE; ?></span></button>
+                    <button class="toggle_info button_link" type="button" data-href="#freetag_delete_info" aria-label="<?php echo MORE; ?>"><span class="icon-info-circled" aria-hidden="true"></span></button>
                 </div>
 <?php
         if ($autotags) {
