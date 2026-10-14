@@ -1,3 +1,7 @@
+1.1.0:
+------
+ * Raise version and simplify condition for Styx 5.2 removal of the default-php theme
+
 1.0.2:
 ------
  * Improve entry_metadesc backend fieldset items

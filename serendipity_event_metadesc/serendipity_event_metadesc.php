@@ -24,9 +24,9 @@ class serendipity_event_metadesc extends serendipity_event
         $propbag->add('description',   PLUGIN_METADESC_DESC);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Garvin Hicking, Judebert, Don Chambers, Ian Styx');
-        $propbag->add('version',       '1.0.2');
+        $propbag->add('version',       '1.1.0');
         $propbag->add('requirements',  array(
-            'serendipity' => '5.0',
+            'serendipity' => '5.2',
             'php'         => '8.2'
         ));
 
@@ -168,12 +168,7 @@ class serendipity_event_metadesc extends serendipity_event
 
                     // Only emit in Single Entry Mode
                     if (!empty($serendipity['GET']['id']) && $serendipity['view'] == 'entry') {
-                        // we fetch the internal smarty object to get the current entry body
-                        if ($serendipity['template'] != 'default-php' && is_object($eventData['smarty'])) {
-                            $entry = (array)$eventData['smarty']->tpl_vars['entry']->value;
-                        } else {
-                            $entry = serendipity_fetchEntry('id', (int)$serendipity['GET']['id']);
-                        }
+                        $entry = (array)$eventData['smarty']->tpl_vars['entry']->value;
 
                         // If we modified the <title>...
                         if (!empty($this->meta_title)) {
