@@ -96,8 +96,8 @@ class serendipity_event_autoupdate extends serendipity_event
 
                 // Javascript for updating the progress bar and information
                 echo '
-<script type="text/javascript">
-    var p = document.getElementById("progress");
+<script>
+    const p = document.getElementById("progress");
     if (p) {
         p.setAttribute("value", "' . $percent . '");
         p.innerHTML="<div class=\"progress-bar\"><span style=\"width: ' . $percent . '%;\"></span></div>";
