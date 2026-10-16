@@ -56,7 +56,7 @@ class POP3 {
             if (!ini_get('safe_mode'))
             set_time_limit($timeout);
         }
-        return true;
+        #return true; // PHP8.6 deprecation of constructor returns
     }
 
     function update_timer () {
