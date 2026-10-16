@@ -18,7 +18,7 @@ class serendipity_event_autoupdate extends serendipity_event
         $propbag->add('description',   PLUGIN_EVENT_AUTOUPDATE_DESC);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'onli, Ian Styx');
-        $propbag->add('version',       '3.1.4');
+        $propbag->add('version',       '3.1.5');
         $propbag->add('configuration', array('download_url', 'releasefile_url', 'purge_zips'));
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
@@ -86,7 +86,6 @@ class serendipity_event_autoupdate extends serendipity_event
         if (!empty($pname)) {
             // Total processes, since most of them are too fast we fake it by 3 steps (see sleep, down below)
             $total = 3;
-
             ob_implicit_flush(true);
 
             // fake processing loop
@@ -97,7 +96,6 @@ class serendipity_event_autoupdate extends serendipity_event
                 // Javascript for updating the progress bar and information
                 echo '
 <script>
-    const p = document.getElementById("progress");
     if (p) {
         p.setAttribute("value", "' . $percent . '");
         p.innerHTML="<div class=\"progress-bar\"><span style=\"width: ' . $percent . '%;\"></span></div>";
@@ -278,6 +276,14 @@ class serendipity_event_autoupdate extends serendipity_event
         </header>
         <article>
 EOS;
+
+                    // Get the progress bar selector once
+                    echo '
+<script>
+    const p = document.getElementById("progress");
+</script>
+';
+
 
                     if (isset($nozipext) && $nozipext) {
                         $this->show_message('<p class="msg_error"><svg class="icon icon-error" title="error"><use xlink:href="#icon-error"></use></svg>' . PLUGIN_AUTOUPD_MSG_ZIPEXTFAIL . '</p>');
