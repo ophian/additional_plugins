@@ -21,7 +21,7 @@ class serendipity_event_backend extends serendipity_event
 
         $propbag->add('name',          PLUGIN_BACKEND_TITLE);
         $propbag->add('description',   PLUGIN_BACKEND_DESC);
-        $propbag->add('version',        '1.0.0');
+        $propbag->add('version',        '1.0.1');
         $propbag->add('requirements',   array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -87,7 +87,7 @@ class serendipity_event_backend extends serendipity_event
                         case $this->get_config('backendurl'):
 
                             if (!headers_sent()) {
-                                header('HTTP/1.0 200');
+                                header('HTTP/1.1 200');
                                 header('Status: 200 OK');
                             }
 
