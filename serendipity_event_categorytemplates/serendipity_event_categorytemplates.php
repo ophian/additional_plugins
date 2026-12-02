@@ -29,7 +29,7 @@ class serendipity_event_categorytemplates extends serendipity_event
         $propbag->add('description',   PLUGIN_CATEGORYTEMPLATES_DESC);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Garvin Hicking, Judebert, Ian Styx');
-        $propbag->add('version',       '2.6.1');
+        $propbag->add('version',       '2.6.2');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'php'         => '8.2'
@@ -1084,7 +1084,7 @@ class serendipity_event_categorytemplates extends serendipity_event
 
                             if (!isset($_SERVER['PHP_AUTH_PW']) || $_SERVER['PHP_AUTH_PW'] != $this->fetchProp($cid, 'pass')) {
                                 header('WWW-Authenticate: Basic realm="' . PLUGIN_CATEGORYTEMPLATES_PASS_USER . '"');
-                                header("HTTP/1.0 401 Unauthorized");
+                                header("HTTP/1.1 401 Unauthorized");
                                 header('Status: 401 Unauthorized');
                                 echo PLUGIN_CATEGORYTEMPLATES_PASS_USER;
                                 exit;
