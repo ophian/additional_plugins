@@ -18,7 +18,7 @@ class serendipity_event_textlinkads extends serendipity_event
         $propbag->add('description',   PLUGIN_EVENT_TEXTLINKADS_DESC);
         $propbag->add('stackable',     true);
         $propbag->add('author',        'Garvin Hicking');
-        $propbag->add('version',        '1.0.0');
+        $propbag->add('version',        '1.0.1');
         $propbag->add('requirements',   array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -166,7 +166,7 @@ class serendipity_event_textlinkads extends serendipity_event
                 stream_set_timeout($handle,$time_out,0);
             }
 
-            fwrite ($handle, "GET $url[path]?$url[query] HTTP/1.0\r\nHost: $url[host]\r\nConnection: Close\r\n\r\n");
+            fwrite ($handle, "GET $url[path]?$url[query] HTTP/1.1\r\nHost: $url[host]\r\nConnection: Close\r\n\r\n");
             while (!feof($handle)) {
                 $result .= @fread($handle, 40960);
             }
