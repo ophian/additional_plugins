@@ -19,8 +19,8 @@ class serendipity_event_stalkerbuster extends serendipity_event
         $propbag->add('name',          PLUGIN_STALKERBUSTER);
         $propbag->add('description',   PLUGIN_STALKERBUSTER_DESC);
         $propbag->add('stackable',     true);
-        $propbag->add('author',        'Garvin Hicking');
-        $propbag->add('version',       '2.0.0');
+        $propbag->add('author',        'Garvin Hicking, Ian Styx');
+        $propbag->add('version',       '2.0.1');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -77,9 +77,9 @@ class serendipity_event_stalkerbuster extends serendipity_event
                     $bl = @file_get_contents($serendipity['serendipityPath'] . 'stalkerbuster.php');
                     if (preg_match('@' . preg_quote($_COOKIE['serendipity'][$this->get_config('cname')]) . '@imsU', $bl)) {
                         mail($this->get_config('mail'), 'StalkerBuster', print_r($_REQUEST, true) . "\n" . print_r($_SERVER, true) . "\n");
-                        header('HTTP/1.0 404 Not found');
+                        header('HTTP/1.1 404 Not found');
                         header('Status: 404 Not found');
-                        echo 'HTTP/1.0 404 Not found';
+                        echo 'HTTP/1.1 404 Not found';
                         exit;
                     }
                     break;
