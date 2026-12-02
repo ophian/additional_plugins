@@ -31,7 +31,7 @@ class serendipity_event_custom_permalinks extends serendipity_event
                                         'backend_display'                   => true));
 
         $propbag->add('author', 'Garvin Hicking, Ian Styx');
-        $propbag->add('version', '2.1.2');
+        $propbag->add('version', '2.1.3');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -48,7 +48,7 @@ class serendipity_event_custom_permalinks extends serendipity_event
         $id = (int)$id;
 
         if (!headers_sent()) {
-            header('HTTP/1.0 200');
+            header('HTTP/1.1 200');
             header('Status: 200 OK');
         }
 
