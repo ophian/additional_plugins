@@ -46,7 +46,7 @@ class serendipity_event_downloadmanager extends serendipity_event
             'php'         => '8.2'
         ));
 
-        $propbag->add('version',       '2.0.5');
+        $propbag->add('version',       '2.0.6');
         $propbag->add('author',       'Alexander \'dma147\' Mieland, Grischa Brockhaus, Ian Styx');
         $propbag->add('stackable',     false);
         $propbag->add('event_hooks',   array(
@@ -302,7 +302,7 @@ class serendipity_event_downloadmanager extends serendipity_event
 
         if ($this->selected()) {
             if (!headers_sent()) {
-                header('HTTP/1.0 200');
+                header('HTTP/1.1 200');
                 header('Status: 200 OK');
             }
 
@@ -828,7 +828,7 @@ class serendipity_event_downloadmanager extends serendipity_event
         global $serendipity;
 
         if (!headers_sent()) {
-            header('HTTP/1.0 200');
+            header('HTTP/1.1 200');
             header('Status: 200 OK');
         }
 
