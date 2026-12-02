@@ -1,3 +1,8 @@
+5.1.1:
+------
+ * Follow Styx given up PRAGMA HTTP/1.0 header for HTTP/1.1
+ * Remove legacy serendipityPrettyButton selector
+
 5.1.0:
 ------
  * Use global flag for guestbook disabled captchas

@@ -59,7 +59,7 @@ class serendipity_event_guestbook extends serendipity_event
                         'dateformat'
                     ));
         $propbag->add('author',       'Ian Styx');
-        $propbag->add('version',      '5.1.0');
+        $propbag->add('version',      '5.1.1');
         $propbag->add('requirements', array(
                         'serendipity' => '5.0',
                         'smarty'      => '4.1',
@@ -620,8 +620,8 @@ class serendipity_event_guestbook extends serendipity_event
             } else {
                 $prevpage = $paginator-1;
                 $serendipity['guestbook']['paginator'] .= '<span class="frontend_guestbook_paginator_left">';
-                $serendipity['guestbook']['paginator'] .= ' <a href="'.$pname.'serendipity[guestbooklimit]=1"><input type="button" class="serendipityPrettyButton input_button" name="FIRST" value="' . PAGINATOR_FIRST . '" /></a> | '."\n";
-                $serendipity['guestbook']['paginator'] .= ' <a href="'.$pname.'serendipity[guestbooklimit]='.$prevpage.'"><input type="button" class="serendipityPrettyButton input_button" name="PREVIOUS" value="' . PAGINATOR_PREVIOUS . ' " /></a> '."\n";
+                $serendipity['guestbook']['paginator'] .= ' <a href="'.$pname.'serendipity[guestbooklimit]=1"><input type="button" class="input_button" name="FIRST" value="' . PAGINATOR_FIRST . '" /></a> | '."\n";
+                $serendipity['guestbook']['paginator'] .= ' <a href="'.$pname.'serendipity[guestbooklimit]='.$prevpage.'"><input type="button" class="input_button" name="PREVIOUS" value="' . PAGINATOR_PREVIOUS . ' " /></a> '."\n";
                 $serendipity['guestbook']['paginator'] .= '</span>';
             }
 
@@ -632,8 +632,8 @@ class serendipity_event_guestbook extends serendipity_event
             } else {
                 $nextpage = $paginator+1;
                 $serendipity['guestbook']['paginator'] .= '<span class="frontend_guestbook_paginator_right">';
-                $serendipity['guestbook']['paginator'] .= ' <a href="'.$pname.'serendipity[guestbooklimit]='.$nextpage.'"><input type="button" class="serendipityPrettyButton input_button" name="NEXT" value="' . PAGINATOR_NEXT . '" /></a> | '."\n";
-                $serendipity['guestbook']['paginator'] .= ' <a href="'.$pname.'serendipity[guestbooklimit]='.$lastpage.'"><input type="button" class="serendipityPrettyButton input_button" name="LAST" value="' . PAGINATOR_LAST . '" /></a> '."\n";
+                $serendipity['guestbook']['paginator'] .= ' <a href="'.$pname.'serendipity[guestbooklimit]='.$nextpage.'"><input type="button" class="input_button" name="NEXT" value="' . PAGINATOR_NEXT . '" /></a> | '."\n";
+                $serendipity['guestbook']['paginator'] .= ' <a href="'.$pname.'serendipity[guestbooklimit]='.$lastpage.'"><input type="button" class="input_button" name="LAST" value="' . PAGINATOR_LAST . '" /></a> '."\n";
                 $serendipity['guestbook']['paginator'] .= '</span>';
             }
 
@@ -1050,7 +1050,7 @@ class serendipity_event_guestbook extends serendipity_event
             }
 
             if (!headers_sent()) {
-                header('HTTP/1.0 200');
+                header('HTTP/1.1 200');
                 header('Status: 200 OK');
             }
 
