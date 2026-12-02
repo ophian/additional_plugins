@@ -94,7 +94,7 @@ class serendipity_event_customarchive extends serendipity_event
         $propbag->add('event_hooks',  array('entries_header' => true, 'entry_display' => true, 'genpage' => true));
         $propbag->add('configuration', array('permalink', 'pagetitle', 'articleformat', 'exclude_emptyyears'));
         $propbag->add('author', 'Garvin Hicking, Ian Styx');
-        $propbag->add('version', '2.0.1');
+        $propbag->add('version', '2.0.2');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -265,7 +265,7 @@ class serendipity_event_customarchive extends serendipity_event
 
         if ($this->selected()) {
             if (!headers_sent()) {
-                header('HTTP/1.0 200');
+                header('HTTP/1.1 200');
                 header('Status: 200 OK');
             }
 
