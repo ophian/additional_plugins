@@ -11,7 +11,7 @@ if (IN_serendipity !== true) {
 
 @define('CANT_EXECUTE_EXTENSION', 'Cannot execute the %s extension library. Please allow in PHP.ini or load the missing module via servers package manager.');
 
-@define('PLUGIN_EVENT_GRAVATAR_VERSION', '2.0.3');
+@define('PLUGIN_EVENT_GRAVATAR_VERSION', '2.0.4');
 
 // Defines the maximum available method  slots in the configuration.
 @define('PLUGIN_EVENT_GRAVATAR_METHOD_MAX', 6);
@@ -812,7 +812,7 @@ class serendipity_event_gravatar extends serendipity_event
                     $socket = @fsockopen($url_parts['host'], $url_parts['port'], $errno, $errstr, 30);
 
                     if ($socket) {
-                        fwrite($socket, "HEAD " . $documentpath . " HTTP/1.0\r\nHost: {$url_parts['host']}\r\n\r\n");
+                        fwrite($socket, "HEAD " . $documentpath . " HTTP/1.1\r\nHost: {$url_parts['host']}\r\n\r\n");
                         $http_response = fgets($socket, 25);
 
                         $this->log($mode . ' Testing server ' . $url_parts['host'] . " dopath: $documentpath - HEAD Response: $http_response");
