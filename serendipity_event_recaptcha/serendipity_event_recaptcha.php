@@ -24,7 +24,7 @@ class serendipity_event_recaptcha extends serendipity_event
         $propbag->add('description',   PLUGIN_EVENT_RECAPTCHA_DESC);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Christian Brabandt (based on work of Garvin Hicking, Sebastian Nohn), Garvin Hicking, Thomas Hochstein, Ian Styx');
-        $propbag->add('version',        '1.0.0');
+        $propbag->add('version',        '1.0.1');
         $propbag->add('requirements',   array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
