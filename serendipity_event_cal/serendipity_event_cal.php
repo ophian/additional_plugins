@@ -73,7 +73,7 @@ class serendipity_event_cal extends serendipity_event
                                         )
                     );
         $propbag->add('author',         'Ian Styx');
-        $propbag->add('version',        '3.1.0');
+        $propbag->add('version',        '3.1.1');
         $propbag->add('groups',         array('FRONTEND_FEATURES', 'BACKEND_FEATURES'));
         $propbag->add('requirements',   array(
                                             'serendipity' => '5.1',
@@ -2264,7 +2264,7 @@ class serendipity_event_cal extends serendipity_event
             }
 
             if (!headers_sent()) {
-                header('HTTP/1.0 200');
+                header('HTTP/1.1 200');
                 header('Status: 200 OK');
             }
 

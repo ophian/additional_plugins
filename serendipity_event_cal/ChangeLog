@@ -3,6 +3,11 @@
 * 
 
 
+3.1.1:
+------
+ * Follow Styx given up PRAGMA HTTP/1.0 header for HTTP/1.1
+ * Fix a PHP 8.6 deprecation alias usage
+
 3.1.0:
 ------
  * Secure fix HTTP_HOST by using a new Styx 5.1 method
