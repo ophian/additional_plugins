@@ -22,7 +22,7 @@ class serendipity_event_usergallery extends serendipity_event
         $propbag->add('description',   PLUGIN_EVENT_USERGALLERY_DESC);
         $propbag->add('stackable',     true);
         $propbag->add('author',        'Arnan de Gans, Matthew Groeninger, Stefan Willoughby, Ian Styx');
-        $propbag->add('version',       '4.1.2');
+        $propbag->add('version',       '4.1.3');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -387,7 +387,7 @@ class serendipity_event_usergallery extends serendipity_event
         global $serendipity;
 
         if (!headers_sent()) {
-            header('HTTP/1.0 200');
+            header('HTTP/1.1 200');
             header('Status: 200');
         }
 
