@@ -1,3 +1,7 @@
+4.3.1:
+------
+ * Remove legacy serendipityPrettyButton for new prettyEmo selector
+
 4.3.0:
 ------
  * Fix logic for Plain Editor backend emoticonchooser.js file placement

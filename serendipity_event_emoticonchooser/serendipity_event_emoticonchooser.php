@@ -276,7 +276,7 @@ class serendipity_event_emoticonchooser extends serendipity_event
                     }
 
                     if ((!isset($serendipity['wysiwyg']) || !$serendipity['wysiwyg']) || $comments) {
-                        $popcl = ' serendipityPrettyButton';
+                        $popcl = ' prettyEmo';
 
                         if (!isset($style)) {
                             $style = 'margin-top: 5px; vertical-align: bottom';
@@ -468,7 +468,7 @@ class serendipity_event_emoticonchooser extends serendipity_event
 .bi.bi-emoji-smile-fill.bi-emoji-smile-fillCo { fill: gold; border-radius: 1rem; background-color: black; }
 [data-color-mode="dark"] .bi.bi-emoji-smile-fill.bi-emoji-smile-fillCo { border-radius: unset; background-color: unset; }
 
-.serendipity_toggle_emoticon_bar.serendipityPrettyButton {
+.serendipity_toggle_emoticon_bar.prettyEmo {
     margin: 1em auto 1px;
 }
 .serendipity_emoticon_bar {
