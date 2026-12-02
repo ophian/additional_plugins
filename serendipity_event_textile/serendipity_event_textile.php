@@ -20,7 +20,7 @@ class serendipity_event_textile extends serendipity_event
         $propbag->add('description',   PLUGIN_EVENT_TEXTILE_DESC);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Serendipity Team, Lars Strojny, Ian Styx');
-        $propbag->add('version',       '2.1.0');
+        $propbag->add('version',       '2.2.0');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -104,8 +104,8 @@ class serendipity_event_textile extends serendipity_event
                 $propbag->add('name',        PLUGIN_EVENT_TEXTILE_VERSION);
                 $propbag->add('description', PLUGIN_EVENT_TEXTILE_VERSION_DESCRIPTION);
                 $propbag->add('radio',       array(
-                                                'value' => array(2, 3, 4),
-                                                'desc'  => array('2.0', '3.0', '4.0'),
+                                                'value' => array(3, 4),
+                                                'desc'  => array('3.0', '4.0'),
                 ));
                 $propbag->add('default',     3);
                 break;
@@ -338,12 +338,6 @@ class serendipity_event_textile extends serendipity_event
                 // todo check for user-supplied output to restrict
                 #    return $textile->setRestricted($string);
                 if (is_object($textile)) return $textile->parse($string);
-                break;
-            case 1:
-            case 2:
-                require_once S9Y_INCLUDE_PATH . 'plugins/serendipity_event_textile/lib2/classTextile.php';
-                $textile = new Textile();
-                return $textile->textileThis($string);
                 break;
         }
     }

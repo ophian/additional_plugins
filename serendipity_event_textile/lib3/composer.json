@@ -5,7 +5,6 @@
     "homepage": "https://github.com/textile/php-textile",
     "keywords": ["php-textile", "textile", "parser", "markup", "language", "html", "format", "plaintext", "document"],
     "support": {
-        "irc": "irc://irc.freenode.net/textile",
         "wiki": "https://github.com/textile/php-textile/wiki",
         "issues": "https://github.com/textile/php-textile/issues",
         "source": "https://github.com/textile/php-textile"
@@ -25,13 +24,14 @@
     },
     "require-dev": {
         "phpstan/phpstan": "1.6.3",
-        "phpunit/phpunit": "^9.6.33",
+        "phpunit/phpunit": "^9.5.20",
         "squizlabs/php_codesniffer": "3.*",
-        "symfony/yaml": "^4.4.3"
+        "symfony/yaml": "^4.4.3",
+        "psy/psysh": "^0.11.2"
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "3.7-dev"
+            "dev-master": "3.8-dev"
         }
     },
     "scripts": {
@@ -44,6 +44,7 @@
         "bump-dev": "@php ./scripts/release.php --dev",
         "lint": "phpcs",
         "lint-fix": "phpcbf",
+        "repl": "psysh",
         "test:static": "phpstan analyse --level 8 src",
         "test:unit": "XDEBUG_MODE=coverage phpunit"
     }
