@@ -9,7 +9,7 @@ if (IN_serendipity !== true) {
 // Load possible language files.
 @serendipity_plugin_api::load_language(dirname(__FILE__));
 
-define('DJO_VERSION', '2.0.0');
+define('DJO_VERSION', '2.0.1');
 define('CACHE_VORHALT', 4); # (Tage) Wann ein vernetzter Text aus dem Cache entfernt und neu vernetzt werden soll
 
 class serendipity_event_dejure extends serendipity_event
@@ -220,7 +220,7 @@ class serendipity_event_dejure extends serendipity_event
             $zeitlimit_in_sekunden = $wert_ARR[1];
         }
 
-        $header  = "POST /dienste/vernetzung/vernetzen HTTP/1.0\r\n";
+        $header  = "POST /dienste/vernetzung/vernetzen HTTP/1.1\r\n";
         $header .= 'User-Agent: '.$_SERVER['SERVER_NAME'] . ' (Serendipity-Vernetzung ' . DJO_VERSION . ')' . "\r\n";
         $header .= "Content-type: application/x-www-form-urlencoded\r\n";
         $header .= "Content-length: " . strlen($uebergabe) . "\r\n";
