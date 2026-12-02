@@ -27,7 +27,7 @@ class serendipity_event_wrapurl extends serendipity_event
         $propbag->add('event_hooks',  array('entries_header' => true, 'entry_display' => true, 'genpage' => true, 'frontend_generate_plugins' => true, 'css' => true));
         $propbag->add('configuration', array('headline', 'permalink', 'pagetitle', 'wrapurl', 'height', 'wrapurl_append', 'hide_sidebar'));
         $propbag->add('author', 'Rob Antonishen, Ian Styx');
-        $propbag->add('version', '1.0.0');
+        $propbag->add('version', '1.0.1');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -107,7 +107,7 @@ class serendipity_event_wrapurl extends serendipity_event
 
         if ($this->selected()) {
             if (!headers_sent()) {
-                header('HTTP/1.0 200');
+                header('HTTP/1.1 200');
                 header('Status: 200 OK');
             }
 
