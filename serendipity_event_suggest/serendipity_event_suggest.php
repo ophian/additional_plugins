@@ -28,8 +28,8 @@ class serendipity_event_suggest extends serendipity_event
                                         ));
         $propbag->add('configuration',  array('permalink', 'pagetitle', 'authorid', 'email'));
         $propbag->add('author',         'Garvin Hicking, Ian Styx');
-        $propbag->add('version',        '1.0.0');
         $propbag->add('groups',         array('FRONTEND_FEATURES'));
+        $propbag->add('version',        '1.0.1');
         $propbag->add('requirements',   array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -233,7 +233,7 @@ class serendipity_event_suggest extends serendipity_event
 
         if ($this->selected()) {
             if (!headers_sent()) {
-                header('HTTP/1.0 200');
+                header('HTTP/1.1 200');
                 header('Status: 200 OK');
             }
 
