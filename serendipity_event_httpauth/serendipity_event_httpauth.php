@@ -21,7 +21,7 @@ class serendipity_event_httpauth extends serendipity_event
         $propbag->add('description',   PLUGIN_HTTPAUTH_BLAHBLAH);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Garvin Hicking');
-        $propbag->add('version',       '2.0.0');
+        $propbag->add('version',       '2.0.1');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -175,7 +175,7 @@ class serendipity_event_httpauth extends serendipity_event
         $this->debug('Authenticating ' . $_SERVER['PHP_AUTH_USER']);
         if (!isset($_SERVER['PHP_AUTH_USER']) || !serendipity_authenticate_author($_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW'], false, false)) {
             header('WWW-Authenticate: Basic realm="' . $serendipity['blogTitle'] . '"');
-            header('HTTP/1.0 401 Unauthorized');
+            header('HTTP/1.1 401 Unauthorized');
             header('Status: 401 Unauthorized');
             if ($exit) {
                 $this->debug('Authentication failed. Exiting.');
