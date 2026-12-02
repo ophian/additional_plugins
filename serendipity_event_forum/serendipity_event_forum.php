@@ -56,7 +56,7 @@ class serendipity_event_forum extends serendipity_event
             'php'         => '8.2'
         ));
 
-        $propbag->add('version',       '1.0.2');
+        $propbag->add('version',       '1.0.3');
         $propbag->add('author',       'Alexander \'dma147\' Mieland, Ian Styx');
         $propbag->add('stackable',     false);
         $propbag->add('event_hooks',   array(
@@ -779,7 +779,7 @@ class serendipity_event_forum extends serendipity_event
     {
         global $serendipity;
         if (!headers_sent()) {
-            header('HTTP/1.0 200');
+            header('HTTP/1.1 200');
             header('Status: 200 OK');
         }
         $ERRORMSG = "";
@@ -1910,7 +1910,7 @@ class serendipity_event_forum extends serendipity_event
     {
         global $serendipity;
         if (!headers_sent()) {
-            header('HTTP/1.0 200');
+            header('HTTP/1.1 200');
             header('Status: 200 OK');
         }
         $adminurl = $serendipity['baseURL']."serendipity_admin.php?serendipity[adminModule]=event_display&serendipity[adminAction]=".$this->get_config('pageurl');
@@ -2233,7 +2233,7 @@ class serendipity_event_forum extends serendipity_event
     {
         global $serendipity;
         if (!headers_sent()) {
-            header('HTTP/1.0 200');
+            header('HTTP/1.1 200');
             header('Status: 200 OK');
         }
         $title = PLUGIN_FORUM_TITLE.' ('.$this->get_config('pageurl').')';
