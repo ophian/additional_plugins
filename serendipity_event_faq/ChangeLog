@@ -1,3 +1,7 @@
+2.0.5:
+------
+ * Remove legacy serendipityPrettyButton for new prettyEmo selector
+
 2.0.4:
 ------
  * Use native htmlspecialchars()

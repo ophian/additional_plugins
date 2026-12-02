@@ -81,7 +81,7 @@
 #backend_faq_formpage .plain_editor .hook_buttons .serendipity_emoticon_bar {
     display: block ruby;
 }
-.hook_buttons .serendipity_toggle_emoticon_bar.serendipityPrettyButton {
+.hook_buttons .serendipity_toggle_emoticon_bar.prettyEmo {
     margin-top: 0;
 }
 .faq_config_desc {
