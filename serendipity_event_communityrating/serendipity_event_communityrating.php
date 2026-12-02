@@ -20,7 +20,7 @@ class serendipity_event_communityrating extends serendipity_event
         $propbag->add('description',   PLUGIN_EVENT_COMMUNITYRATING_DESC);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Garvin Hicking, Lewe Zipfel, Ian Styx');
-        $propbag->add('version',       '2.0.1');
+        $propbag->add('version',       '2.0.2');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -220,7 +220,7 @@ class serendipity_event_communityrating extends serendipity_event
 
                         $rows = serendipity_db_query($sql, false, 'assoc');
 
-                        header('HTTP/1.0 200');
+                        header('HTTP/1.1 200');
                         header('Status: 200 OK');
                         header('Content-Type: text/xml');
                         echo '<?xml version="1.0" encoding="UTF-8" ?>' . "\n";
