@@ -22,7 +22,7 @@ class serendipity_event_thumbnails extends serendipity_event
         $propbag->add('configuration', array('number'));
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Cameron MacFarland, Ian Styx');
-        $propbag->add('version', '2.1.0');
+        $propbag->add('version', '2.1.1');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -89,7 +89,7 @@ class serendipity_event_thumbnails extends serendipity_event
         }
 
         if (!headers_sent()) {
-            header('HTTP/1.0 200');
+            header('HTTP/1.1 200');
             header('Status: 200 OK');
         }
 
