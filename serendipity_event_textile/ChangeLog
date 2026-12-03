@@ -1,3 +1,7 @@
+2.2.1:
+------
+ * Fix symfony/yaml (Composer) requirement for GHSA-2v3c-qxhr-7vpv
+
 2.2.0:
 -------
  * Add new upgrade lib4 version php-textile-4.1.12
