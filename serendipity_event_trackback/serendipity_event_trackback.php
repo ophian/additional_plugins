@@ -22,7 +22,7 @@ class serendipity_event_trackback extends serendipity_event
         $propbag->add('description',   PLUGIN_EVENT_MTRACKBACK_TITLEDESC);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Garvin Hicking, Malte Paskuda, Ian Styx');
-        $propbag->add('version',       '2.0.2');
+        $propbag->add('version',       '2.0.3');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -358,6 +358,9 @@ class serendipity_event_trackback extends serendipity_event
                     include_once S9Y_INCLUDE_PATH . 'include/functions_trackbacks.inc.php';
 
                     $stored_entry = serendipity_fetchEntry('id', $entry['id']);
+                    if (!is_array($stored_entry)) {
+                        continue;
+                    }
 
                     if (isset($_SESSION['serendipityRightPublish'])) {
                         $oldPublighRights = $_SESSION['serendipityRightPublish'];
