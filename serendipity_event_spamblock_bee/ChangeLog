@@ -1,3 +1,7 @@
+2.1.1:
+------
+ * Better Guard some used Log Variables for strict_types
+
 2.1.0:
 ------
  * Remove some obsolete legacy preparations on date to time functions

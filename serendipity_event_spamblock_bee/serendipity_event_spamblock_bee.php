@@ -1130,12 +1130,12 @@ class serendipity_event_spamblock_bee extends serendipity_event
                     $switch,
                     $reason,
                     $id,
-                    str_replace("\n", ' ', ($addData['name'] ?? '')),
-                    str_replace("\n", ' ', ($addData['email'] ?? '')),
-                    str_replace("\n", ' ', ($addData['url'] ?? '')),
-                    str_replace("\n", ' ', $_SERVER['HTTP_USER_AGENT']),
-                    $_SERVER['REMOTE_ADDR'],
-                    str_replace("\n", ' ', ($addData['comment'] ?? ''))
+                    str_replace("\n", ' ', $comment['name'] ?? ''),
+                    str_replace("\n", ' ', $comment['email'] ?? ''),
+                    str_replace("\n", ' ', $comment['url'] ?? ''),
+                    str_replace("\n", ' ', $_SERVER['HTTP_USER_AGENT'] ?? ''),
+                    $_SERVER['REMOTE_ADDR'] ?? '',
+                    str_replace("\n", ' ', $comment['comment'] ?? '')
                 ));
 
                 fclose($fp);
@@ -1156,12 +1156,12 @@ class serendipity_event_spamblock_bee extends serendipity_event
                            serendipity_db_escape_string($switch),
                            serendipity_db_escape_string($reason),
                            serendipity_db_escape_string($id),
-                           substr(serendipity_db_escape_string($addData['name']), 0, 80),
-                           substr(serendipity_db_escape_string($addData['email']), 0, 200),
-                           substr(serendipity_db_escape_string($addData['url']), 0, 200),
-                           substr(serendipity_db_escape_string($_SERVER['HTTP_USER_AGENT']), 0, 255),
-                           serendipity_db_escape_string($_SERVER['REMOTE_ADDR']),
-                           substr(serendipity_db_escape_string(isset($_SESSION['HTTP_REFERER']) ? $_SESSION['HTTP_REFERER'] : $_SERVER['HTTP_REFERER']), 0, 255),
+                           substr(serendipity_db_escape_string($addData['name'] ?? ''), 0, 80),
+                           substr(serendipity_db_escape_string($addData['email'] ?? ''), 0, 200),
+                           substr(serendipity_db_escape_string($addData['url'] ?? ''), 0, 200),
+                           substr(serendipity_db_escape_string($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255),
+                           serendipity_db_escape_string($_SERVER['REMOTE_ADDR'] ?? ''),
+                           substr(serendipity_db_escape_string($_SESSION['HTTP_REFERER'] ?? $_SERVER['HTTP_REFERER'] ?? ''), 0, 255),
                            serendipity_db_escape_string($addData['comment'])
                 );
 
