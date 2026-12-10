@@ -50,17 +50,15 @@ class POP3 {
             if(empty($this->MAILSERVER))
             $this->MAILSERVER = $server;
         }
-        if(!empty($timeout)) {
+        if (!empty($timeout)) {
             settype($timeout,"integer");
             $this->TIMEOUT = $timeout;
-            if (!ini_get('safe_mode'))
             set_time_limit($timeout);
         }
         #return true; // PHP8.6 deprecation of constructor returns
     }
 
     function update_timer () {
-        if (!ini_get('safe_mode'))
         set_time_limit($this->TIMEOUT);
         return true;
     }

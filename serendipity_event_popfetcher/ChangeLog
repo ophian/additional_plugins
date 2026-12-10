@@ -1,3 +1,7 @@
+2.0.4:
+------
+ * Remove ini_get('safe_mode') check, since gone with PHP 5.4 looong ago
+
 2.0.3:
 ------
  * Fix some PHP 8 variable issues
