@@ -1,3 +1,7 @@
+1.1.2:
+-----
+ * Add submit button selector to avoid a:visited submission link color for consistency
+
 1.1.1:
 -----
  * Fix a stylesheet false declaration error
