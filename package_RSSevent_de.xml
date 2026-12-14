@@ -526,8 +526,8 @@
 <link>https://github.com/ophian/additional_plugins/tree/master/serendipity_event_guestbook</link>
 <category>Event Plugins</category>
 <author>Ian Styx</author>
-<content:encoded>&lt;b&gt;serendipity_event_guestbook&lt;br /&gt;Gästebuch&lt;/b&gt;&lt;br /&gt;Zeigt ein Gästebuch innerhalb des Blogs mit dem gewählten Design und allen Formatierungen an.&lt;br/&gt;For: Serendipity 5.0</content:encoded>
-<pubDate>Wed, 02 Dec 2026 12:44:30 +0100</pubDate>
+<content:encoded>&lt;b&gt;serendipity_event_guestbook&lt;br /&gt;Gästebuch&lt;/b&gt;&lt;br /&gt;Zeigt ein Gästebuch innerhalb des Blogs mit dem gewählten Design und allen Formatierungen an.&lt;br/&gt;For: Serendipity 5.2</content:encoded>
+<pubDate>Mon, 14 Dec 2026 19:11:18 +0100</pubDate>
 <guid isPermaLink="false">serendipity_event_guestbook</guid>
 </item>
 <item>
@@ -1121,7 +1121,7 @@
 <category>Event Plugins</category>
 <author>Garvin Hicking, Malte Paskuda, Ian Styx</author>
 <content:encoded>&lt;b&gt;serendipity_event_trackback&lt;br /&gt;Trackbacks kontrollieren&lt;/b&gt;&lt;br /&gt;Ermöglicht beim Anlegen eines Eintrages zu weiteren URLs Trackbacks zu schicken oder Trackbacks zu deaktivieren&lt;br/&gt;For: Serendipity 5.0</content:encoded>
-<pubDate>Mon, 07 Dec 2026 15:37:52 +0100</pubDate>
+<pubDate>Sat, 12 Dec 2026 12:45:21 +0100</pubDate>
 <guid isPermaLink="false">serendipity_event_trackback</guid>
 </item>
 <item>
