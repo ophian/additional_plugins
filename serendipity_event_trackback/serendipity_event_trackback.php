@@ -362,11 +362,7 @@ class serendipity_event_trackback extends serendipity_event
                         continue;
                     }
 
-                    if (isset($_SESSION['serendipityRightPublish'])) {
-                        $oldPublighRights = $_SESSION['serendipityRightPublish'];
-                    } else {
-                        $oldPublighRights = 'unset';
-                    }
+                    $oldPublighRights = $_SESSION['serendipityRightPublish'] ?? 'unset';
                     $_SESSION['serendipityRightPublish'] = true;
                     # remove unnatural entry-data which let the update fail
                     if (isset($stored_entry['loginname'])) {
