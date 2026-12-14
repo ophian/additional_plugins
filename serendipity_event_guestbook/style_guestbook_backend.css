@@ -231,7 +231,28 @@
 #wrapGB input#show, #wrapGB input#hide {
     display:none;
 }
-
+#wrapGB .gbboxfull,
+#wrapGB .gbsummary {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+        grid-template-rows 0.5s ease,
+        opacity 0.35s ease;
+}
+#wrapGB .gbboxfull > *,
+#wrapGB .gbsummary > * {
+    overflow: hidden;
+}
+#wrapGB .is-collapsed {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+[data-color-mode="dark"] #wrapGB .gbboxfull {
+    background-color: var(--color-bg-canvas-mobile);
+    border: thin solid var(--color-border-secondary);
+    padding: .25em;
+}
 [data-color-mode="dark"] #wrapGB .zebra_list .even {
     background-color: initial !important;
 }

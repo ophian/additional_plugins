@@ -1,3 +1,8 @@
+5.2.0:
+------
+ * Raise Styx requirement for Styx 5.2.0
+ * Fix backend entries JQuery full view toggler to vanilla scriptlet including styles
+
 5.1.1:
 ------
  * Follow Styx given up PRAGMA HTTP/1.0 header for HTTP/1.1

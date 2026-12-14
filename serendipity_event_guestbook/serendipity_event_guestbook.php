@@ -59,9 +59,9 @@ class serendipity_event_guestbook extends serendipity_event
                         'dateformat'
                     ));
         $propbag->add('author',       'Ian Styx');
-        $propbag->add('version',      '5.1.1');
+        $propbag->add('version',      '5.2.0');
         $propbag->add('requirements', array(
-                        'serendipity' => '5.0',
+                        'serendipity' => '5.2',
                         'smarty'      => '4.1',
                         'php'         => '8.2'
                     ));

@@ -112,17 +112,34 @@
 {/if}
 
     <script>
-        jQuery(document).ready(function ($) {
-            // hide all
-            $('.gbboxfull').hide('fast');
-            // shows the entry
-            $('.icon-show').click(function() {
-                $this = $(this);
-                //console.log($this);
-                $this.parent().siblings('.gbboxfull').toggle('slow');
-                $this.parent().siblings('.gbsummary').toggle('slow');
-                $this.toggleClass('icon-hide');
-                return false;
+        document.addEventListener("DOMContentLoaded", () => {
+            // Hide all .gbboxfull Elements
+            document.querySelectorAll(".gbboxfull").forEach((el) => {
+                el.style.display = "none";
+            });
+
+            // Click-Handler for all .icon-show Elements
+            document.querySelectorAll(".icon-show").forEach((icon) => {
+                icon.addEventListener("click", (event) => {
+                    event.preventDefault(); // prevents "return false" (Standard action)
+
+                    const parent = icon.parentElement;
+                    if (!parent) return;
+
+                    // Find Siblings of parent element with class
+                    const siblings = Array.from(parent.parentElement?.children || []).filter(
+                        (child) => child !== parent
+                    );
+
+                    siblings.forEach((sibling) => {
+                        if (sibling.classList.contains("gbboxfull") || sibling.classList.contains("gbsummary")) {
+                            const isHidden = getComputedStyle(sibling).display === "none";
+                            sibling.style.display = isHidden ? "" : "none";
+                        }
+                    });
+
+                    icon.classList.toggle("icon-hide");
+                });
             });
         });
     </script>
