@@ -1,3 +1,8 @@
+6.7.1:
+------
+ * Bind the Floated-Text-Element-Box scriptlet appearence to enabled enableBackendPopupGranular 'tags' Personal Preferences setup,
+   since its usage makes only sense with freetags in embedded entryform mode.
+
 6.7.0:
 ------
  * Improve Javascript for Styx 5.2 changes
