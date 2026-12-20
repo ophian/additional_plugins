@@ -302,7 +302,7 @@
 <category>Event Plugins</category>
 <author>Garvin Hicking, Jay Bertrandt, Ian Styx</author>
 <content:encoded>&lt;b&gt;serendipity_event_emoticonchooser&lt;br /&gt;Показва лента с картинки - &quot;усмивки&quot;&lt;/b&gt;&lt;br /&gt;Показва лента за избор на картинки, изразяващи емоции (emoticons). Не работи с WYSIWYG редактор.&lt;br/&gt;For: Serendipity 5.0</content:encoded>
-<pubDate>Sat, 03 Oct 2026 12:52:44 +0200</pubDate>
+<pubDate>Sun, 20 Dec 2026 09:26:51 +0100</pubDate>
 <guid isPermaLink="false">serendipity_event_emoticonchooser</guid>
 </item>
 <item>
@@ -1121,7 +1121,7 @@
 <category>Event Plugins</category>
 <author>Garvin Hicking, Malte Paskuda, Ian Styx</author>
 <content:encoded>&lt;b&gt;serendipity_event_trackback&lt;br /&gt;Управление на проследяванията&lt;/b&gt;&lt;br /&gt;Позволява подробен контрол върху проследяванията при създаване на статии&lt;br/&gt;For: Serendipity 5.0</content:encoded>
-<pubDate>Sat, 12 Dec 2026 12:45:21 +0100</pubDate>
+<pubDate>Sun, 20 Dec 2026 13:32:25 +0100</pubDate>
 <guid isPermaLink="false">serendipity_event_trackback</guid>
 </item>
 <item>
