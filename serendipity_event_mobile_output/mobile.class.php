@@ -53,8 +53,6 @@ class serendipity_mobile
         if (strpos($user_agent_tolower,'android') !== false) {
             $this->isAndroid = true;
         }
-
-        return true;
     }
 
     public static function getInstance(&$debug)
