@@ -22,7 +22,7 @@ class serendipity_event_trackback extends serendipity_event
         $propbag->add('description',   PLUGIN_EVENT_MTRACKBACK_TITLEDESC);
         $propbag->add('stackable',     false);
         $propbag->add('author',        'Garvin Hicking, Malte Paskuda, Ian Styx');
-        $propbag->add('version',       '2.0.3');
+        $propbag->add('version',       '2.0.4');
         $propbag->add('requirements',  array(
             'serendipity' => '5.0',
             'smarty'      => '4.1',
@@ -263,8 +263,9 @@ class serendipity_event_trackback extends serendipity_event
     clear: right;
 }
 #edit_entry_trackbacks .wrap_legend span {
-    display: inline;
+    display: flex;
     font-size: .875rem;
+    margin-bottom: 1px;
 }
 #input_additional_trackbacks {
     font-size: .875em;
@@ -283,8 +284,8 @@ class serendipity_event_trackback extends serendipity_event
     right: 0;
     width: 75%;
     padding: .25rem;
-    background-color: var(--color-input-tooltip-warning-bg);
-    color: var(--color-input-tooltip-warning-text);
+    background: light-dark(#333b3c, #30302b);
+    color: light-dark(#fefefe, #daaa3f);
     font-size: smaller;
     pointer-events: none;
 }
