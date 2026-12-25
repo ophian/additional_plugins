@@ -1130,12 +1130,12 @@ class serendipity_event_spamblock_bee extends serendipity_event
                     $switch,
                     $reason,
                     $id,
-                    str_replace("\n", ' ', $comment['name'] ?? ''),
-                    str_replace("\n", ' ', $comment['email'] ?? ''),
-                    str_replace("\n", ' ', $comment['url'] ?? ''),
+                    str_replace("\n", ' ', $addData['name'] ?? ''),
+                    str_replace("\n", ' ', $addData['email'] ?? ''),
+                    str_replace("\n", ' ', $addData['url'] ?? ''),
                     str_replace("\n", ' ', $_SERVER['HTTP_USER_AGENT'] ?? ''),
                     $_SERVER['REMOTE_ADDR'] ?? '',
-                    str_replace("\n", ' ', $comment['comment'] ?? '')
+                    str_replace("\n", ' ', $addData['comment'] ?? '')
                 ));
 
                 fclose($fp);

@@ -1,3 +1,3 @@
 <?php
 
-@define('PLUGIN_SPAMBLOCK_BEE_VERSION', '2.1.1');
+@define('PLUGIN_SPAMBLOCK_BEE_VERSION', '2.1.2');
